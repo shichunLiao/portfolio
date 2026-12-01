@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>廖士淳作品集</title>
+<meta name="description" content="廖士淳的游戏与交互设计作品集：回环镇、戏城、Nowduni、The Cradle、VITAFOM 3D 产品展示。">
+<meta property="og:title" content="廖士淳作品集">
+<meta property="og:description" content="游戏与交互设计作品集">
+<meta property="og:image" content="img/xc_morning.jpg">
+<style>body{margin:0}img{max-width:100%}</style>
+<style>
+/* Layout: a dark screening room. Intro and index up top, then one full-width "plate" per work: kicker, title, hero shot, text beside facts, a strip of extra shots. Brass accent like stage light. */
+:root{
+  --bg:#F1F0EC; --surface:#FFFFFF; --fg:#1B1C1E; --muted:#66645E; --line:rgba(27,28,30,.12); --accent:#8A6A2E; --shade:rgba(27,28,30,.06);
+  --display:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1012; --surface:#17181B; --fg:#ECE8E1; --muted:#9C988F; --line:rgba(236,232,225,.10); --accent:#D6B27B; --shade:rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1012; --surface:#17181B; --fg:#ECE8E1; --muted:#9C988F; --line:rgba(236,232,225,.10); --accent:#D6B27B; --shade:rgba(0,0,0,.35); color-scheme:dark}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--body);font-size:16px;line-height:1.75;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;padding-block:72px 56px;border-bottom:1px solid var(--line)}
+.intro h1{font-size:clamp(44px,7vw,84px);font-weight:900;letter-spacing:.04em}
+.intro .role{margin-top:14px;font-size:18px;color:var(--muted)}
+.intro .role b{color:var(--fg);font-weight:500}
+.intro .statement{margin-top:28px;max-width:34em;font-size:17px}
+.index{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-self:end}
+.index li{border-top:1px solid var(--line)}
+.index li:last-child{border-bottom:1px solid var(--line)}
+.index a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 2px;text-decoration:none;transition:color .2s,padding .3s cubic-bezier(.34,1.4,.64,1)}
+.index a:hover,.index a:focus-visible{color:var(--accent);padding-left:10px;outline:none}
+.index .t{font-family:var(--display);font-weight:600;font-size:19px}
+.index .m{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted);text-align:right}
+
+/* work plates */
+.work{padding-block:72px 8px;display:flex;flex-direction:column;gap:28px;scroll-margin-top:16px}
+.work + .work{border-top:1px solid var(--line)}
+.head{display:flex;flex-direction:column;gap:10px}
+.head h2{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:.02em}
+.head h2 .en{font-family:var(--body);font-weight:400;font-size:.42em;letter-spacing:.04em;color:var(--muted);margin-left:.5em;white-space:nowrap}
+.head .line{font-family:var(--display);font-weight:600;font-size:clamp(18px,2.2vw,22px);color:var(--accent);max-width:36em}
+.shot{display:block;width:100%;padding:0;border:0;background:var(--surface);cursor:zoom-in;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -24px var(--shade)}
+.shot img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.shot:hover img{transform:scale(1.015)}
+.shot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figcaption{font-size:13px;color:var(--muted)}
+.body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start}
+.text{display:flex;flex-direction:column;gap:14px;max-width:38em}
+.text .credit{font-size:13px;color:var(--muted)}
+.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;padding:18px 20px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.facts dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted);padding-top:3px;white-space:nowrap}
+.facts dd{margin:0;font-size:14.5px;font-variant-numeric:tabular-nums}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.links a{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);transition:border-color .2s,color .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.links a.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.links a:hover{transform:translateY(-2px);border-color:var(--accent)}
+.links a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.verbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.verbs span{font-family:var(--display);font-weight:900;font-size:20px;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--accent);color:var(--accent);border-radius:4px}
+
+/* feature tour (Nowduni) */
+.tour{display:flex;flex-direction:column;gap:44px;margin-top:20px;padding-top:28px;border-top:1px dashed var(--line)}
+.tour-title{margin-bottom:-12px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:32px;align-items:start}
+.feat-text{display:flex;flex-direction:column;gap:10px;position:sticky;top:16px}
+.feat-text h3{font-size:22px;font-weight:900}
+.feat-text p{font-size:15px;color:var(--fg)}
+.feat-shots{display:flex;flex-direction:column;gap:14px;min-width:0}
+.feat-shots.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.feat-shots.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.feat-shots.phones{max-width:440px}
+@media (max-width:820px){
+  .feat{grid-template-columns:minmax(0,1fr);gap:16px}
+  .feat-text{position:static}
+}
+@media (max-width:520px){
+  .feat-shots.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* other */
+.other{padding-block:72px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.other h2{font-size:28px;font-weight:900}
+.other ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 28px}
+.other li{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.other li b{font-weight:500}
+.other li span{font-size:13.5px;color:var(--muted)}
+footer{margin-top:64px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1600px);max-height:94vh}
+dialog::backdrop{background:rgba(8,8,10,.86)}
+dialog img{display:block;max-width:100%;max-height:84vh;width:auto;height:auto;border-radius:6px;margin:0 auto}
+dialog .cap{color:#ECE8E1;font-size:14px;margin-top:10px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+dialog button{font:inherit;font-size:13px;color:#ECE8E1;background:transparent;border:1px solid rgba(236,232,225,.3);border-radius:999px;padding:5px 14px;cursor:pointer}
+
+@media (max-width:820px){
+  .intro{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:48px 40px}
+  .body{grid-template-columns:minmax(0,1fr);gap:24px}
+  .other{grid-template-columns:minmax(0,1fr);gap:20px}
+  .work{padding-block:56px 4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4;margin:12mm 12mm}
+@media print{
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:12.5px;line-height:1.65;padding:0}
+  .intro{padding-block:8px 24px;gap:28px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .intro h1{font-size:54px}
+  .work{break-before:page;padding-block:0;gap:16px}
+  .work + .work{border-top:0}
+  .head h2{font-size:34px}
+  .head .line{font-size:16px}
+  .body{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
+  figure,.facts,.text p{break-inside:avoid}
+  .work:first-of-type{break-before:auto;padding-top:22px}
+  .shot{box-shadow:none;background:transparent}
+  .work > figure .shot img{max-height:80mm;width:auto;max-width:100%;margin:0 auto}
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+  .strip .shot img{max-height:34mm;width:auto;max-width:100%;margin:0 auto}
+  .strip figcaption{font-size:10.5px}
+  .links{flex-direction:column;align-items:flex-start;gap:6px}
+  .links a,.links a.primary{display:block;border:0;padding:0;background:transparent;color:var(--accent);font-size:12px}
+  .links a::after{content:attr(href);display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted);font-weight:400;word-break:break-all}
+  .other{break-before:page;padding-block:0}
+  .tour{gap:18px;padding-top:14px;margin-top:6px}
+  .feat{break-inside:avoid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:16px}
+  .feat-text{position:static}
+  .feat-text h3{font-size:16px}
+  .feat-text p{font-size:11.5px}
+  .feat .shot img{max-height:52mm;width:auto;max-width:100%;margin:0 auto}
+  .feat .wide .shot img{max-height:68mm}
+  .feat-shots{gap:8px}
+  dialog{display:none!important}
+  footer{margin-top:28px}
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header class="intro">
+  <div>
+    <p class="mono">Portfolio · 2026</p>
+    <h1>廖士淳</h1>
+    <p class="role"><b>数字媒体艺术设计</b> · 游戏与交互设计 · 厦门大学艺术学院硕士在读</p>
+    <p class="statement">我做游戏，也做每天会用的工具。做游戏时，我想让玩家的操作本身去讲故事；做工具时，我想让界面少打扰人，一次只帮你专心做好一件事。</p>
+  </div>
+  <ol class="index" aria-label="作品目录">
+    <li><a href="#loop-town"><span class="t">回环镇</span><span class="m">动作探索 · 毕业设计</span></a></li>
+    <li><a href="#xicheng"><span class="t">戏城</span><span class="m">策略卡牌 · 可在线玩</span></a></li>
+    <li><a href="#nowduni"><span class="t">Nowduni</span><span class="m">效率软件 · 公测中</span></a></li>
+    <li><a href="#the-cradle"><span class="t">The Cradle</span><span class="m">像素潜行 · 试玩版</span></a></li>
+    <li><a href="#vitafom"><span class="t">VITAFOM 3D 产品展示</span><span class="m">展会软件 · 2026</span></a></li>
+  </ol>
+</header>
+
+<article class="work" id="loop-town">
+  <div class="head">
+    <p class="mono">硕士毕业设计实践作品 · Godot 4.6 · 2D 横版动作探索</p>
+    <h2>回环镇<span class="en">Loop Town</span></h2>
+    <p class="line">一款讲解离性创伤的游戏：玩家的操作本身，就是读取记忆的方式。</p>
+  </div>
+  <figure>
+    <button class="shot" data-cap="回环镇 · Demo 9 各区域场景背景"><img src="img/lt_bg.jpg" alt="回环镇 Demo 9 的多个场景背景：美术馆、剧院、钟楼与小镇街道" width="1536" height="1296" loading="eager"></button>
+    <figcaption>Demo 9 的区域背景：美术馆、剧院、钟楼与小镇</figcaption>
+  </figure>
+  <div class="body">
+    <div class="text">
+      <p>主人公在一座不断回环的小镇里，穿过美术馆、剧院、钟楼和枯井。每一段对抗对应一种心理防御，也对应一个玩家动作：在纯白雕像里认出真身，斩断牵动人偶的红线，在被倒带的钟楼里一次次往上爬。</p>
+      <p>我把心理学概念只当作叙事隐喻，不当作诊断，并整理出“真相 → 防御 → 隐喻 → 规则 → 结局”四步，让剧情决定关卡规则，规则再决定输掉的方式。这也是我的硕士论文《剧情驱动与动作解密：解离性创伤叙事类游戏的核心机制》的实践部分。</p>
+      <div class="verbs" aria-label="五个玩家动词"><span>辨</span><span>断</span><span>逆</span><span>代</span><span>解</span></div>
+      <p class="credit">部分角色立绘与动画借助 AI 工具绘制，由我设计、筛选并接入游戏。</p>
+    </div>
+    <div>
+      <dl class="facts">
+        <dt>角色</dt><dd>策划、叙事、关卡与系统、程序</dd>
+        <dt>工具</dt><dd>Godot 4.6 · GDScript</dd>
+        <dt>规模</dt><dd>69 个场景 · 5 段主要对抗</dd>
+        <dt>结局</dt><dd>8 种（5 种败北 ＋ 3 种剧情）</dd>
+        <dt>状态</dt><dd>Demo 9，主线已走通</dd>
+      </dl>
+      <div class="links"><a href="https://github.com/shichunLiao/loop-town-releases" target="_blank" rel="noopener">介绍与测试版 ↗</a></div>
+    </div>
+  </div>
+  <div class="strip">
+    <figure><button class="shot" data-cap="美术馆 · 分层画像背景"><img src="img/lt_museum.jpg" alt="美术馆走廊，墙上挂满画像" width="1600" height="492" loading="lazy"></button><figcaption>美术馆：分层的画像走廊</figcaption></figure>
+    <figure><button class="shot" data-cap="败北结局卡 · 被撕碎"><img src="img/lt_torn.jpg" alt="结局卡：被撕碎" width="1280" height="720" loading="lazy"></button><figcaption>败北结局卡：输掉的方式由那一关的防御决定</figcaption></figure>
+  </div>
+</article>
+
+<article class="work" id="xicheng">
+  <div class="head">
+    <p class="mono">单人策略卡牌 · 网页游戏 · 3D 戏台 ＋ 纸片卡牌</p>
+    <h2>戏城<span class="en">Xicheng</span></h2>
+    <p class="line">最上面的面具决定你得到什么，最底下的面具决定你伤害谁。</p>
+  </div>
+  <figure>
+    <button class="shot" data-cap="戏城 · 早上装匣"><img src="img/xc_morning.jpg" alt="戏城游戏画面：桌上摆着妆匣与一排唱念做打卡牌" width="1280" height="720" loading="lazy"></button>
+    <figcaption>早上装匣：把今天要唱的牌排进妆匣</figcaption>
+  </figure>
+  <div class="body">
+    <div class="text">
+      <p>你坐在戏班的桌前。十天，三幕。白天把牌排上戏台，傍晚把它翻过来，推给对面的阿檀。每打一张，脸上就多一层油彩；没卸掉的油彩，会染上你推给她的牌。</p>
+      <p>台上的名次是公开的，家里的灯是暗的：她每晚有一个需要，推不够，灯就熄一截。美术方向叫“纸片进戏台”：保留 3D 的戏台空间，看得清的东西都换成画出来的纸片和卡牌。</p>
+      <p class="credit">卡面与场景美术部分借助 AI 工具生成，由我定美术方向、筛选并接入。</p>
+    </div>
+    <div>
+      <dl class="facts">
+        <dt>角色</dt><dd>游戏设计、数值、界面与引导、美术方向</dd>
+        <dt>平台</dt><dd>浏览器，电脑和手机都能玩</dd>
+        <dt>节奏</dt><dd>10 天 · 3 幕 · 一局约 55 分钟</dd>
+        <dt>设计</dt><dd>从 v0.1 迭代到 v1.9，每一版都有设计文档</dd>
+      </dl>
+      <div class="links">
+        <a class="primary" href="https://shichunliao.github.io/xicheng/" target="_blank" rel="noopener">在线试玩 ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="strip">
+    <figure><button class="shot" data-cap="戏城 · 开场"><img src="img/xc_title.jpg" alt="戏城开场画面，红色竖牌写着戏城" width="1440" height="900" loading="lazy"></button><figcaption>开场：十天，三幕</figcaption></figure>
+    <figure><button class="shot" data-cap="戏城 · 后台买牌"><img src="img/xc_shop.jpg" alt="戏城后台商店，三张可购买的牌" width="1280" height="720" loading="lazy"></button><figcaption>后台：花卖座买牌，名次会掉</figcaption></figure>
+    <figure><button class="shot" data-cap="戏城 · 她的需要，满足了"><img src="img/xc_lamp.jpg" alt="一盏灯的圆盘，标题写着她的需要满足了" width="1440" height="900" loading="lazy"></button><figcaption>傍晚：她的需要，满足了</figcaption></figure>
+  </div>
+</article>
+
+<article class="work" id="nowduni">
+  <div class="head">
+    <p class="mono">桌面效率软件 · macOS / Windows / Android · 产品设计与开发</p>
+    <h2>Nowduni<span class="en">One thing. Right now.</span></h2>
+    <p class="line">把几个效率工具合而为一，让你一次只专心做一件事。</p>
+  </div>
+  <figure>
+    <button class="shot" data-cap="Nowduni · macOS 桌面小组件：本周节奏、专注中、今日节奏、接下来"><img src="img/nd_rhythm.jpg" alt="Nowduni 的 macOS 桌面小组件：本周节奏、专注中、今日节奏和接下来" width="1400" height="1089" loading="lazy"></button>
+    <figcaption>macOS 桌面小组件：本周节奏、专注中、今日节奏、接下来</figcaption>
+  </figure>
+  <div class="body">
+    <div class="text">
+      <p>平时它是桌面角落的一颗半透明小球，鼠标移过去就展开待办，移开自动收起，旁边只留下“现在这一件”。我从这颗小球开始，一点点长出了节奏实验室（专注时段与理想的一天）、大屏仪表板、截图与剪贴板、坚果云同步，以及 Android 版。</p>
+      <p>品牌标志“同结”是一条往返相接的带子，两个回路只在中间交会一次：功能合在一起，注意力只放在交会的这一刻。</p>
+      <p class="credit">产品方向、交互与视觉由我决定；开发过程中大量使用 AI 编程助手协作完成。</p>
+    </div>
+    <div>
+      <dl class="facts">
+        <dt>角色</dt><dd>产品经理、交互与视觉设计、开发协作</dd>
+        <dt>技术</dt><dd>Electron · SwiftUI 小组件 · Kotlin＋Compose</dd>
+        <dt>规模</dt><dd>16 个 macOS 小组件 · 3 种语言 · 3 套主题</dd>
+        <dt>状态</dt><dd>1.0.0-beta.1 公测版已发布</dd>
+      </dl>
+      <div class="links"><a class="primary" href="https://github.com/shichunLiao/nowduni-releases/releases" target="_blank" rel="noopener">下载公测版 ↗</a></div>
+    </div>
+  </div>
+  <div class="tour" aria-label="Nowduni 功能导览">
+    <p class="mono tour-title">功能导览 · 界面支持简体、繁体和英文，截图多为繁体界面</p>
+
+    <section class="feat">
+      <div class="feat-text">
+        <h3>悬浮球与“现在这一件”</h3>
+        <p>小球常驻桌面最上层，不占任务栏。鼠标停一下就展开待办，移开自动收起。收起时，小球旁只留下一条“现在这一件”的标签，直接在标签上打勾就完成。专注时，小球变成倒数的分钟数。</p>
+      </div>
+      <div class="feat-shots two">
+        <figure><button class="shot" data-cap="待办面板：浅色、深色与收起后的小球"><img src="img/nd_preview.jpg" alt="Nowduni 待办面板的浅色和深色版本，以及收起后的小球" width="880" height="620" loading="lazy"></button><figcaption>待办面板：浅色、深色与收起后的小球</figcaption></figure>
+        <figure><button class="shot" data-cap="专注时的小球：标签与剩余分钟"><img src="img/nd_ball_focus.jpg" alt="收起的小球旁边显示写第三章初稿，小球显示 52 分钟" width="386" height="128" loading="lazy"></button><figcaption>专注时：标签写着正在做的事，小球显示剩余分钟</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="feat">
+      <div class="feat-text">
+        <h3>大屏仪表板</h3>
+        <p>按 ⌥⌘D 打开的大窗口，和小面板实时同步。总览把今天的进度、现在这一件、接下来的提醒、本周专注和最近截图放在同一屏；另有待办、日历、节奏、截图与剪贴板、统计和设置七个页面。日历里的待办可以直接拖动改时间。</p>
+      </div>
+      <div class="feat-shots">
+        <figure class="wide"><button class="shot" data-cap="仪表板 · 总览"><img src="img/nd_dash_overview.jpg" alt="仪表板总览页：今日进度环、现在这一件、提醒和本周专注柱状图" width="1600" height="1000" loading="lazy"></button><figcaption>总览：今天的进度、现在这一件与本周专注</figcaption></figure>
+        <div class="feat-shots two">
+          <figure><button class="shot" data-cap="仪表板 · 日历周视图"><img src="img/nd_dash_cal.jpg" alt="仪表板日历周视图" width="1400" height="875" loading="lazy"></button><figcaption>日历：待办拖到时段上就排好了</figcaption></figure>
+          <figure><button class="shot" data-cap="仪表板 · 统计"><img src="img/nd_dash_stats.jpg" alt="仪表板统计页：完成数、连续天数与分类占比" width="1400" height="875" loading="lazy"></button><figcaption>统计：连续完成天数和各分类的占比</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="feat">
+      <div class="feat-text">
+        <h3>节奏实验室</h3>
+        <p>不只是番茄钟。先选一种工作节奏，例如“深度创作者”（专注 90 分钟、休息 20 分钟），开始前写下今天最重要的一件事；专注时可以进入全屏的沉浸模式，结束后打分回顾。之后可以编辑自己的节奏、设计“理想的一天”，并直接排进日历，每周看哪种节奏最适合自己。</p>
+      </div>
+      <div class="feat-shots">
+        <div class="feat-shots three">
+          <figure><button class="shot" data-cap="节奏实验室 · 选一种节奏"><img src="img/nd_rl_rooms.jpg" alt="节奏实验室：深度创作者模式卡片" width="720" height="1160" loading="lazy"></button><figcaption>选一种节奏</figcaption></figure>
+          <figure><button class="shot" data-cap="节奏实验室 · 开始之前"><img src="img/nd_rl_ritual.jpg" alt="开始专注前选今天最重要的一件事和投入时长" width="720" height="1160" loading="lazy"></button><figcaption>开始前：今天最重要的一件事</figcaption></figure>
+          <figure><button class="shot" data-cap="节奏实验室 · 沉浸模式"><img src="img/nd_rl_immersive.jpg" alt="全屏沉浸模式，只显示剩余时间 51:46" width="1400" height="905" loading="lazy"></button><figcaption>沉浸模式：全屏只剩倒数</figcaption></figure>
+        </div>
+        <div class="feat-shots two">
+          <figure><button class="shot" data-cap="节奏实验室 · 我的节奏与一天"><img src="img/nd_rl2_editor.jpg" alt="节奏编辑器：设计自己的一天" width="1400" height="844" loading="lazy"></button><figcaption>编辑自己的节奏与理想的一天</figcaption></figure>
+          <figure><button class="shot" data-cap="节奏实验室 · 排进日历"><img src="img/nd_rl2_week.jpg" alt="把节奏排进一周的日历" width="1400" height="844" loading="lazy"></button><figcaption>一键排进这周的日历</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="feat">
+      <div class="feat-text">
+        <h3>16 个 macOS 桌面小组件</h3>
+        <p>不用打开 App，在桌面就能打勾、开始专注、把逾期的事延到明天、重新复制剪贴板里的内容。小组件分节奏、时间、分类清单、成就回顾、截图与剪贴板五类，深浅色跟着系统走。</p>
+      </div>
+      <div class="feat-shots two">
+        <figure><button class="shot" data-cap="小组件 · 现在这一件与今天"><img src="img/nd_desk.jpg" alt="小组件：现在这一件与今天的待办" width="1100" height="1250" loading="lazy"></button><figcaption>现在这一件、今天</figcaption></figure>
+        <figure><button class="shot" data-cap="小组件 · 分类、本周一览、已逾期与等待中"><img src="img/nd_w_lists.jpg" alt="小组件：工作分类、本周一览、已逾期和等待中" width="1400" height="1381" loading="lazy"></button><figcaption>单一分类、本周一览、已逾期、等待中</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="feat">
+      <div class="feat-text">
+        <h3>截图与剪贴板</h3>
+        <p>截图后可以标注、钉在桌面上；复制过的文字、链接和图片都留着，点一下就能重新复制。所有截图和剪贴记录都在仪表板里按时间整理好。</p>
+      </div>
+      <div class="feat-shots">
+        <figure class="wide"><button class="shot" data-cap="仪表板 · 截图与剪贴板"><img src="img/nd_dash_clips.jpg" alt="仪表板的截图与剪贴板页面" width="1400" height="875" loading="lazy"></button><figcaption>截图与剪贴板集中在一处</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="feat">
+      <div class="feat-text">
+        <h3>三步连上坚果云同步</h3>
+        <p>原本要自己查 WebDAV 地址、建文件夹、填一堆栏位。现在选“坚果云”后只要三步：打开网页生成应用密码、填账号和密码、按连接。文件夹自动建好，出错时用白话告诉你怎么修。另一台设备用一段不含密码的设置码就能加入。</p>
+      </div>
+      <div class="feat-shots two">
+        <figure><button class="shot" data-cap="同步 · 第 2 步：填账号和应用密码"><img src="img/nd_sync_step2.jpg" alt="坚果云绑定第 2 步：填账号与应用密码" width="1400" height="844" loading="lazy"></button><figcaption>第 2 步：只要账号和应用密码</figcaption></figure>
+        <figure><button class="shot" data-cap="同步 · 已连上坚果云"><img src="img/nd_sync_conn.jpg" alt="已连上坚果云的同步状态页" width="1400" height="844" loading="lazy"></button><figcaption>已连上：装置列表与上次同步时间</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="feat">
+      <div class="feat-text">
+        <h3>Android 版</h3>
+        <p>用 Kotlin 和 Jetpack Compose 原生开发，排版参考 Apple 软件的简洁感：大标题、分组卡片、留白，同时保留 Android 的操作习惯。支持滑动完成、提醒通知、分享成待办和快速设置磁贴，并在小米手机上做了实机提醒准时度测试。</p>
+      </div>
+      <div class="feat-shots">
+        <figure class="wide"><button class="shot" data-cap="一个产品家族，从桌面延续到掌心"><img src="img/nd_and_family.jpg" alt="电脑仪表板与 Android 手机并列的产品家族图" width="1600" height="1000" loading="lazy"></button><figcaption>一个产品家族，从桌面延续到掌心</figcaption></figure>
+        <div class="feat-shots two phones">
+          <figure><button class="shot" data-cap="Android · 今天（纸张主题）"><img src="img/nd_and_today.jpg" alt="Android 版今天页面，纸张主题" width="540" height="1200" loading="lazy"></button><figcaption>今天：纸张主题</figcaption></figure>
+          <figure><button class="shot" data-cap="Android · 今天（点阵列主题）"><img src="img/nd_and_pixel.jpg" alt="Android 版今天页面，点阵列主题" width="540" height="1200" loading="lazy"></button><figcaption>今天：点阵列主题</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="feat">
+      <div class="feat-text">
+        <h3>多套主题</h3>
+        <p>纸张、玻璃、石墨三套主题，各有浅色和深色；Android 版另有点阵列主题。全 App 的动画统一用带一点回弹的手感，并提供完整、精简、关闭三档，遵守系统的“减少动态效果”。</p>
+      </div>
+      <div class="feat-shots three">
+        <figure><button class="shot" data-cap="主题 · 石墨深色"><img src="img/nd_dash_dark.jpg" alt="仪表板石墨深色主题" width="1200" height="750" loading="lazy"></button><figcaption>石墨 · 深色</figcaption></figure>
+        <figure><button class="shot" data-cap="主题 · 玻璃浅色"><img src="img/nd_dash_glass.jpg" alt="仪表板玻璃浅色主题" width="1200" height="750" loading="lazy"></button><figcaption>玻璃 · 浅色</figcaption></figure>
+        <figure><button class="shot" data-cap="主题 · 点阵列"><img src="img/nd_dash_pixel.jpg" alt="仪表板点阵列主题" width="1200" height="750" loading="lazy"></button><figcaption>点阵列</figcaption></figure>
+      </div>
+    </section>
+  </div>
+</article>
+
+<article class="work" id="the-cradle">
+  <div class="head">
+    <p class="mono">2D 像素风横版潜行 · Godot 4.6 · GDScript</p>
+    <h2>The Cradle<span class="en">摇篮</span></h2>
+    <p class="line">潜入高塔。别被看见。</p>
+  </div>
+  <figure>
+    <button class="shot" data-cap="The Cradle · 序幕：姐妹合照"><img src="img/cr_photo.jpg" alt="像素画的姐妹合照，字幕写着她说别来找我" width="1280" height="720" loading="lazy"></button>
+    <figcaption>序幕：“她说别来找我。”</figcaption>
+  </figure>
+  <div class="body">
+    <div class="text">
+      <p>大陆破碎，“中央”以救灾为名统治一切。陨石坑底藏着旧世界的“方舟”，它强迫整片大陆保持清醒，好从中抽取资源。</p>
+      <p>贫民窟的小贼 Ryn 的姐姐 Vera 被抓走，接入了方舟核心，从此失去记忆。Ryn 只凭身手，穿过四座高塔下到坑底，用一张姐妹合照唤醒了她。</p>
+    </div>
+    <div>
+      <dl class="facts">
+        <dt>类型</dt><dd>2D 像素风横版潜行</dd>
+        <dt>工具</dt><dd>Godot 4.6 · GDScript</dd>
+        <dt>平台</dt><dd>Windows 试玩版</dd>
+      </dl>
+      <div class="links">
+        <a class="primary" href="https://github.com/shichunLiao/the-cradle-releases/releases" target="_blank" rel="noopener">下载试玩版 ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="strip">
+    <figure><button class="shot" data-cap="The Cradle · 高塔内部"><img src="img/cr_lamps.jpg" alt="高塔内部的多层平台与灯" width="1280" height="720" loading="lazy"></button><figcaption>高塔内部：多层平台与巡逻路线</figcaption></figure>
+  </div>
+</article>
+
+<article class="work" id="vitafom">
+  <div class="head">
+    <p class="mono">展会交互软件 · Godot · Mac</p>
+    <h2>VITAFOM 3D 产品展示<span class="en">3D Product Showcase</span></h2>
+    <p class="line">为南靖维峰（VITAFOM）在 2026 年埃及国际物流仓储展 HANDINGEXPO 制作的 3D 产品展示软件。</p>
+  </div>
+  <figure>
+    <button class="shot" data-cap="VITAFOM · 选型并按 1:1 观看"><img src="img/p3_default.jpg" alt="3D 产品展示界面：左边选型号，中间是网箱模型和 1.75 米人形比例参照，右边是规格" width="1600" height="1001" loading="lazy"></button>
+    <figcaption>选型号，旁边站着 1.75 米的人作比例参照</figcaption>
+  </figure>
+  <div class="body">
+    <div class="text">
+      <p>展位上的客户不需要翻目录，直接在屏幕上选型号，就能看到网箱和托盘的真实尺寸。第一版只做深三件事：选型并按 1:1 观看、折叠与堆叠动画、40 英尺货柜装箱对比。</p>
+    </div>
+    <div>
+      <dl class="facts">
+        <dt>客户</dt><dd>南靖维峰 VITAFOM</dd>
+        <dt>场合</dt><dd>2026 埃及 HANDINGEXPO</dd>
+        <dt>工具</dt><dd>Godot · Mac</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="strip">
+    <figure><button class="shot" data-cap="VITAFOM · 旋转与放大细节"><img src="img/p3_zoom.jpg" alt="旋转并放大后的网箱模型" width="1600" height="1001" loading="lazy"></button><figcaption>旋转、放大，看清结构</figcaption></figure>
+  </div>
+</article>
+
+<section class="other" aria-labelledby="other-h">
+  <h2 id="other-h">其他实践</h2>
+  <ul>
+    <li><b>VR 虚拟展厅</b><span>商品展示空间</span></li>
+    <li><b>Unity 工程</b><span>课程与练习项目</span></li>
+    <li><b>摄影与调色</b><span>富士 · Lightroom · 自制 LUT</span></li>
+    <li><b>影像剪辑</b><span>剪映 · 达芬奇</span></li>
+    <li><b>音乐制作</b><span>Logic Pro</span></li>
+    <li><b>平面与修图</b><span>Photoshop</span></li>
+  </ul>
+</section>
+
+<footer>
+  <p class="mono">廖士淳 · 作品集</p>
+  <p class="mono"><a href="廖士淳_作品集.pdf" style="color:var(--accent)">下载 PDF 版</a> · 点击图片可放大</p>
+</footer>
+</div>
+
+<dialog id="lb" aria-label="放大查看">
+  <img id="lb-img" alt="">
+  <div class="cap"><span id="lb-cap"></span><button id="lb-close" type="button">关闭</button></div>
+</dialog>
+
+<script>
+(()=>{
+  const lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
+  document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{
+    const i=b.querySelector('img');img.src=i.src;img.alt=i.alt;cap.textContent=b.dataset.cap||i.alt;
+    try{lb.showModal()}catch(e){lb.setAttribute('open','')}
+  }));
+  const close=()=>{try{lb.close()}catch(e){lb.removeAttribute('open')}};
+  document.getElementById('lb-close').addEventListener('click',close);
+  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+})();
+</script>
+
+</body>
+</html>
